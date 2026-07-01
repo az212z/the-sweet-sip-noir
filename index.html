@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذا سويت سيب · The Sweet Sip — تجربة قهوة وحلا في الرياض</title>
+<meta name="description" content="ذا سويت سيب — أمسيات القهوة المختصة والحلا في الرياض. أجواء دافئة، مشروبات مميزة، وحلا طازج. ٤٫٧★ على خرائط جوجل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#171310;
+  --bg-2:#1f1914;
+  --panel:#241d17;
+  --mocha:#3a2c22;
+  --copper:#c98a4b;
+  --copper-2:#e0a865;
+  --cream:#efe4d4;
+  --muted:#b3a48f;
+  --line:rgba(201,138,75,.18);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--cream);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.3;font-weight:800}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.lat{font-family:'Cormorant Garamond',serif;font-style:italic}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+
+/* preloader */
+#pl{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .6s}
+#pl .ring{width:50px;height:50px;border:2px solid var(--mocha);border-top-color:var(--copper);border-radius:50%;animation:spin 1s linear infinite}
+#pl p{letter-spacing:6px;color:var(--copper);font-weight:700;font-size:.9rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* fixed side rail nav (desktop) */
+.rail{position:fixed;top:0;bottom:0;right:0;width:86px;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-inline-start:1px solid var(--line)}
+.rail .logo{writing-mode:vertical-rl;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--copper);letter-spacing:2px}
+.rail .rlinks{display:flex;flex-direction:column;gap:26px;writing-mode:vertical-rl}
+.rail .rlinks a{font-size:.92rem;font-weight:500;color:var(--muted);transition:.25s;letter-spacing:1px}
+.rail .rlinks a:hover{color:var(--copper-2)}
+.rail .rwa{width:44px;height:44px;border-radius:50%;background:var(--copper);display:grid;place-items:center}
+.rail .rwa svg{width:22px;height:22px;fill:var(--bg)}
+.shell{margin-inline-end:86px}
+
+/* top bar mobile */
+.topbar{display:none;position:fixed;top:0;inset-inline:0;z-index:900;padding:16px 20px;align-items:center;justify-content:space-between;background:rgba(23,19,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .b{font-weight:800;font-size:1.1rem}
+.topbar .b span{color:var(--copper)}
+.burger{background:none;border:0;display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2px;background:var(--cream);border-radius:2px}
+.mmenu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;background:var(--bg-2);z-index:950;transform:translateX(106%);transition:.35s cubic-bezier(.6,.2,.1,1);padding:90px 34px;border-inline-start:1px solid var(--line)}
+.mmenu.open{transform:translateX(0)}
+.mmenu a{display:block;padding:16px 0;font-size:1.2rem;font-weight:700;border-bottom:1px solid var(--line);color:var(--cream)}
+.mclose{position:absolute;top:22px;left:22px;background:none;border:0;font-size:2rem;color:var(--copper);cursor:pointer}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:940;opacity:0;pointer-events:none;transition:.3s}
+.mask.open{opacity:1;pointer-events:auto}
+
+/* hero split */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:80px clamp(30px,6vw,90px)}
+.hero-l .kick{color:var(--copper);font-weight:700;letter-spacing:4px;font-size:.82rem;margin-bottom:20px}
+.hero-l h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-1px}
+.hero-l h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:var(--copper-2);display:block}
+.hero-l p{color:var(--muted);font-size:1.15rem;max-width:38ch;margin:24px 0 34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;border:0;transition:.25s}
+.btn-fill{background:var(--copper);color:var(--bg)}
+.btn-fill:hover{background:var(--copper-2);transform:translateY(-2px)}
+.btn-out{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.btn-out:hover{border-color:var(--copper);color:var(--copper-2)}
+.hero-meta{display:flex;gap:30px;margin-top:44px}
+.hero-meta div b{color:var(--copper-2);font-size:1.5rem;display:block;font-weight:800}
+.hero-meta div span{color:var(--muted);font-size:.85rem}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+.hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 55%,var(--bg) 100%);pointer-events:none}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18)}}
+
+section{padding:110px 0}
+.head{margin-bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.head .l .tag{color:var(--copper);letter-spacing:3px;font-size:.8rem;font-weight:700}
+.head .l h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-top:12px}
+.head .l h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-2);font-weight:600}
+.head .r{color:var(--muted);max-width:36ch;font-size:1.02rem}
+
+/* menu — horizontal scroll rail */
+.menu{background:var(--bg-2)}
+.mscroll{display:flex;gap:24px;overflow-x:auto;padding-bottom:20px;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:thin;scrollbar-color:var(--copper) transparent}
+.mscroll::-webkit-scrollbar{height:6px}
+.mscroll::-webkit-scrollbar-thumb{background:var(--copper);border-radius:6px}
+.mcard{flex:0 0 320px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.35s}
+.mcard:hover{transform:translateY(-6px);border-color:var(--copper)}
+.mcard .ph{height:260px;overflow:hidden;position:relative}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.mcard:hover .ph img{transform:scale(1.1)}
+.mcard .ph .num{position:absolute;top:14px;inset-inline-start:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--copper-2);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.mcard .body{padding:22px 24px}
+.mcard h3{font-size:1.25rem;margin-bottom:8px}
+.mcard p{color:var(--muted);font-size:.94rem}
+.mhint{color:var(--muted);font-size:.85rem;margin-top:8px}
+
+/* about — feature band */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about-media{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-media img{border-radius:var(--r);height:100%;object-fit:cover;width:100%}
+.about-media img:first-child{grid-row:span 2;height:100%}
+.about-txt h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:20px}
+.about-txt h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-2)}
+.about-txt p{color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chip{background:var(--mocha);border:1px solid var(--line);padding:9px 18px;border-radius:40px;font-weight:600;font-size:.9rem}
+.chip b{color:var(--copper-2)}
+
+/* gallery masonry */
+.gallery{background:var(--bg-2)}
+.masonry{column-count:3;column-gap:16px}
+.masonry a{display:block;margin-bottom:16px;border-radius:var(--r);overflow:hidden;position:relative;break-inside:avoid}
+.masonry img{width:100%;transition:.7s;filter:saturate(1.02)}
+.masonry a:hover img{transform:scale(1.07)}
+.masonry a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,19,16,.35),transparent 50%);opacity:0;transition:.3s}
+.masonry a:hover::after{opacity:1}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:stretch}
+.loc-info{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:38px}
+.lrow{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow .ic{flex:0 0 46px;height:46px;border-radius:12px;background:var(--mocha);display:grid;place-items:center;font-size:1.25rem}
+.lrow h4{font-weight:700}
+.lrow p{color:var(--muted);font-size:.96rem}
+.lrow a{color:var(--copper-2)}
+.map-embed{border-radius:var(--r);overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.map-embed iframe{width:100%;height:100%;border:0;filter:grayscale(.4) invert(.9) hue-rotate(180deg) contrast(.9)}
+
+/* book */
+.book{background:linear-gradient(160deg,var(--mocha),var(--bg-2))}
+.form-card{max-width:760px;margin:0 auto;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:var(--r);padding:44px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.92rem;color:var(--copper-2)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--cream);font-family:inherit;font-size:1rem}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--copper);background:rgba(255,255,255,.07)}
+.field select option{color:#000}
+.book .btn-fill{width:100%;justify-content:center;margin-top:8px;padding:17px;font-size:1.08rem}
+
+footer{background:var(--bg);padding:60px 0 34px;border-top:1px solid var(--line);text-align:center}
+.fbrand{font-weight:800;font-size:1.5rem;margin-bottom:12px}
+.fbrand span{color:var(--copper)}
+.fsoc{display:flex;gap:14px;justify-content:center;margin:20px 0}
+.fsoc a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.1rem;transition:.25s}
+.fsoc a:hover{background:var(--copper);color:var(--bg);transform:translateY(-3px)}
+.fcopy{color:var(--muted);font-size:.85rem;margin-top:14px}
+
+.wa{position:fixed;bottom:26px;left:26px;z-index:800;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:pulse 2.4s infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+.rev{opacity:0;transform:translateY(34px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .rail{display:none}
+  .shell{margin-inline-end:0}
+  .topbar{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding-top:110px;order:2}
+  .hero-r{height:56vh;order:1}
+  .about-grid,.loc-grid{grid-template-columns:1fr;gap:34px}
+  .masonry{column-count:2}
+  .fgrid{grid-template-columns:1fr}
+  .head{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  section{padding:76px 0}
+  .masonry{column-count:1}
+  .hero-meta{gap:20px}
+  .form-card{padding:26px}
+  .mcard{flex-basis:78vw}
+}
+</style>
+</head>
+<body>
+
+<div id="pl"><div class="ring"></div><p>THE SWEET SIP</p></div>
+
+<div class="mask" id="mask"></div>
+<div class="mmenu" id="mmenu">
+  <button class="mclose" id="mclose">&times;</button>
+  <a href="#hero">الرئيسية</a>
+  <a href="#menu">القائمة</a>
+  <a href="#about">عن المقهى</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#location">الموقع</a>
+  <a href="#book">اطلب الآن</a>
+</div>
+
+<div class="topbar">
+  <div class="b">ذا سويت <span>سيب</span></div>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+
+<nav class="rail">
+  <div class="logo lat">the sweet sip</div>
+  <div class="rlinks">
+    <a href="#menu">القائمة</a>
+    <a href="#about">عن المقهى</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#location">الموقع</a>
+    <a href="#book">اطلب الآن</a>
+  </div>
+  <a class="rwa" href="https://wa.me/966535891942" target="_blank" aria-label="واتساب">
+    <svg viewBox="0 0 24 24"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 20a7.94 7.94 0 0 0 5.6-13.7ZM12 18.5a6.6 6.6 0 0 1-3.4-.9l-.24-.15-2.5.65.67-2.43-.16-.25A6.56 6.56 0 1 1 12 18.5Zm3.6-4.95c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 0 1-1.58-1 6 6 0 0 1-1.1-1.36c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.34 1.34 0 0 0 .2-.34.37.37 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.24 2.17 2.17 0 0 0-.68 1.62 3.77 3.77 0 0 0 .79 2 8.63 8.63 0 0 0 3.3 2.92c.46.2.82.32 1.1.41a2.66 2.66 0 0 0 1.22.08 2 2 0 0 0 1.3-.92 1.62 1.62 0 0 0 .12-.92c-.05-.09-.18-.14-.38-.24Z"/></svg>
+  </a>
+</nav>
+
+<div class="shell">
+
+<section class="hero" id="hero">
+  <div class="hero-l">
+    <div class="kick">قهوة مختصة · حلا · الرياض</div>
+    <h1>أمسيات<em>حلوة الطعم</em></h1>
+    <p>حين تلتقي القهوة المختصة بالحلا الطازج في أجواء دافئة تدعوك للبقاء. أهلاً بك في ذا سويت سيب.</p>
+    <div class="hero-cta">
+      <a href="#book" class="btn btn-fill">احجز الآن ✦</a>
+      <a href="#menu" class="btn btn-out">اكتشف القائمة</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>٤٫٧★</b><span>خرائط جوجل</span></div>
+      <div><b>٦١٥+</b><span>تقييم زائر</span></div>
+      <div><b>يومياً</b><span>حلا طازج</span></div>
+    </div>
+  </div>
+  <div class="hero-r"><img src="assets/img/p18.jpg" alt="واجهة ذا سويت سيب ليلاً"></div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head rev">
+      <div class="l"><span class="tag">القائمة</span><h2>مختارات <em>من عندنا</em></h2></div>
+      <div class="r">اسحب لاستعراض أبرز المشروبات والحلا التي يعشقها زوّارنا.</div>
+    </div>
+    <div class="mscroll rev">
+      <div class="mcard"><div class="ph"><img src="assets/img/p01.jpg" alt="لاتيه"><span class="num lat">01</span></div><div class="body"><h3>لاتيه العنبر</h3><p>قوام حريري ونكهة متوازنة بتوقيعنا الخاص.</p></div></div>
+      <div class="mcard"><div class="ph"><img src="assets/img/p03.jpg" alt="مشروب بارد"><span class="num lat">02</span></div><div class="body"><h3>مشروبات باردة</h3><p>تشكيلة منعشة مثلّجة بنكهات فريدة.</p></div></div>
+      <div class="mcard"><div class="ph"><img src="assets/img/p04.jpg" alt="حلا التوت"><span class="num lat">03</span></div><div class="body"><h3>حلا التوت</h3><p>طبقات كريمية مع توت طازج على قاعدة هشّة.</p></div></div>
+      <div class="mcard"><div class="ph"><img src="assets/img/p05.jpg" alt="شوكولاتة"><span class="num lat">04</span></div><div class="body"><h3>ركن الشوكولاتة</h3><p>حلويات غنية لعشّاق الطعم القوي.</p></div></div>
+      <div class="mcard"><div class="ph"><img src="assets/img/p06.jpg" alt="تشكيلة"><span class="num lat">05</span></div><div class="body"><h3>تشكيلة الحلا</h3><p>مجموعة يومية متجدّدة من الحلويات الطازجة.</p></div></div>
+      <div class="mcard"><div class="ph"><img src="assets/img/p09.jpg" alt="قهوة"><span class="num lat">06</span></div><div class="body"><h3>قهوة مختصة</h3><p>إسبريسو وفلاتر من حبوب منتقاة بعناية.</p></div></div>
+    </div>
+    <p class="mhint">← اسحب لعرض المزيد</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-media rev">
+      <img src="assets/img/p11.jpg" alt="داخل المقهى">
+      <img src="assets/img/p07.jpg" alt="حلا">
+      <img src="assets/img/p12.jpg" alt="جلسات">
+    </div>
+    <div class="about-txt rev">
+      <span class="tag" style="color:var(--copper);letter-spacing:3px;font-weight:700;font-size:.8rem">قصتنا</span>
+      <h2>حكاية <em>فنجان وحلا</em></h2>
+      <p>وُلد «ذا سويت سيب» من شغف بالتفاصيل الصغيرة — رائحة القهوة الطازجة، لمعة الحلا، ودفء الجلسة. نختار حبوبنا بعناية ونحضّر حلانا يومياً بأجود المكونات.</p>
+      <p>مساحتنا مصمّمة لتكون ملاذك — سواء لعمل هادئ، لقاء مع الأصدقاء، أو استراحة تستحقها.</p>
+      <div class="chips">
+        <span class="chip"><b>☕</b> قهوة مختصة</span>
+        <span class="chip"><b>🍰</b> حلا يومي</span>
+        <span class="chip"><b>✦</b> أجواء دافئة</span>
+        <span class="chip"><b>⭐</b> ٤٫٧ تقييم</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head rev">
+      <div class="l"><span class="tag">المعرض</span><h2>لمحات <em>من المكان</em></h2></div>
+      <div class="r">أجواؤنا، مشروباتنا، وحلوياتنا كما التقطتها عدسات زوّارنا.</div>
+    </div>
+    <div class="masonry rev">
+      <a><img src="assets/img/p08.jpg" alt="حلا"></a>
+      <a><img src="assets/img/p02.jpg" alt="أجواء"></a>
+      <a><img src="assets/img/p13.jpg" alt="حلا"></a>
+      <a><img src="assets/img/p10.jpg" alt="جلسة بإطلالة"></a>
+      <a><img src="assets/img/p15.jpg" alt="واجهة"></a>
+      <a><img src="assets/img/p17.jpg" alt="واجهة ليلية"></a>
+      <a><img src="assets/img/p14.jpg" alt="جلسات"></a>
+      <a><img src="assets/img/p16.jpg" alt="داخل"></a>
+      <a><img src="assets/img/p19.jpg" alt="جلسة خارجية"></a>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="head rev">
+      <div class="l"><span class="tag">زورنا</span><h2>الموقع <em>وساعات العمل</em></h2></div>
+      <div class="r">ننتظرك في الرياض — تعال بفنجانك المفضّل.</div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info rev">
+        <div class="lrow"><div class="ic">📍</div><div><h4>العنوان</h4><p>مدينة الرياض — المملكة العربية السعودية</p></div></div>
+        <div class="lrow"><div class="ic">🕒</div><div><h4>ساعات العمل</h4><p>يومياً — من الصباح حتى وقت متأخر من المساء</p></div></div>
+        <div class="lrow"><div class="ic">📞</div><div><h4>للتواصل والطلب</h4><p><a href="tel:+966535891942" dir="ltr">+966 53 589 1942</a></p></div></div>
+        <div class="lrow"><div class="ic">⭐</div><div><h4>تقييم الزوّار</h4><p>٤٫٧ من ٥ على خرائط جوجل (٦١٥+ تقييم)</p></div></div>
+      </div>
+      <div class="map-embed rev">
+        <iframe src="https://maps.google.com/maps?q=24.7018859,46.6812368&z=16&output=embed" loading="lazy" title="خريطة الموقع"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="head rev" style="justify-content:center;text-align:center">
+      <div class="l" style="width:100%"><span class="tag">احجز الآن</span><h2>احجز طاولتك <em>أو اطلب حلاك</em></h2></div>
+    </div>
+    <form class="form-card rev" id="bform" onsubmit="return sendWA(event)">
+      <div class="fgrid">
+        <div class="field"><label>الاسم</label><input type="text" id="f_name" placeholder="اسمك الكريم" required></div>
+        <div class="field"><label>نوع الطلب</label>
+          <select id="f_type">
+            <option>حجز طاولة</option>
+            <option>طلب حلا</option>
+            <option>قهوة مختصة</option>
+            <option>مناسبة / طلب خاص</option>
+          </select>
+        </div>
+        <div class="field"><label>عدد الضيوف</label><input type="number" id="f_guests" min="1" value="2"></div>
+        <div class="field"><label>التاريخ والوقت</label><input type="text" id="f_time" placeholder="مثال: الجمعة ٨ مساءً"></div>
+      </div>
+      <div class="field full"><label>ملاحظات</label><textarea id="f_note" rows="3" placeholder="أي تفاصيل إضافية تحب نعرفها"></textarea></div>
+      <button type="submit" class="btn btn-fill">أرسل عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">ذا سويت <span>سيب</span></div>
+    <p style="color:var(--muted);max-width:46ch;margin:0 auto">قهوة مختصة وحلا طازج في الرياض — أمسيات حلوة الطعم.</p>
+    <div class="fsoc">
+      <a href="https://wa.me/966535891942" aria-label="واتساب">💬</a>
+      <a href="tel:+966535891942" aria-label="اتصال">📞</a>
+      <a href="#book" aria-label="حجز">✦</a>
+    </div>
+    <p class="fcopy">© <span id="yr"></span> ذا سويت سيب — The Sweet Sip · جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+</div><!-- shell -->
+
+<a class="wa" href="https://wa.me/966535891942" aria-label="تواصل واتساب" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 20a7.94 7.94 0 0 0 5.6-13.7ZM12 18.5a6.6 6.6 0 0 1-3.4-.9l-.24-.15-2.5.65.67-2.43-.16-.25A6.56 6.56 0 1 1 12 18.5Zm3.6-4.95c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 0 1-1.58-1 6 6 0 0 1-1.1-1.36c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.34 1.34 0 0 0 .2-.34.37.37 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.24 2.17 2.17 0 0 0-.68 1.62 3.77 3.77 0 0 0 .79 2 8.63 8.63 0 0 0 3.3 2.92c.46.2.82.32 1.1.41a2.66 2.66 0 0 0 1.22.08 2 2 0 0 0 1.3-.92 1.62 1.62 0 0 0 .12-.92c-.05-.09-.18-.14-.38-.24Z"/></svg>
+</a>
+
+<script>
+const WA="966535891942";
+window.addEventListener('load',()=>{const p=document.getElementById('pl');p.style.opacity='0';setTimeout(()=>p.style.display='none',650);});
+setTimeout(()=>{const p=document.getElementById('pl');if(p){p.style.opacity='0';setTimeout(()=>p.style.display='none',650);}},2500);
+
+const mm=document.getElementById('mmenu'),mask=document.getElementById('mask');
+function openM(){mm.classList.add('open');mask.classList.add('open');}
+function closeM(){mm.classList.remove('open');mask.classList.remove('open');}
+document.getElementById('burger').onclick=openM;
+document.getElementById('mclose').onclick=closeM;
+mask.onclick=closeM;
+
+const revs=document.querySelectorAll('.rev');
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+revs.forEach(r=>io.observe(r));
+addEventListener('scroll',()=>{revs.forEach(r=>{if(r.getBoundingClientRect().top<innerHeight-40)r.classList.add('in');});});
+setTimeout(()=>revs.forEach(r=>r.classList.add('in')),2600);
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id.length<2)return;
+    const t=document.querySelector(id);
+    if(!t)return;
+    e.preventDefault();closeM();
+    t.querySelectorAll('.rev').forEach(r=>r.classList.add('in'));
+    t.classList.add('in');
+    const y=t.getBoundingClientRect().top+scrollY-20;
+    scrollTo({top:y,behavior:'smooth'});
+  });
+});
+document.querySelectorAll('#book .rev').forEach(r=>r.classList.add('in'));
+
+function sendWA(ev){
+  ev.preventDefault();
+  const n=document.getElementById('f_name').value.trim();
+  const ty=document.getElementById('f_type').value;
+  const g=document.getElementById('f_guests').value;
+  const t=document.getElementById('f_time').value.trim();
+  const note=document.getElementById('f_note').value.trim();
+  let msg='مرحباً ذا سويت سيب 👋%0aالاسم: '+n+'%0aنوع الطلب: '+ty+'%0aعدد الضيوف: '+g;
+  if(t)msg+='%0aالتاريخ والوقت: '+t;
+  if(note)msg+='%0aملاحظات: '+note;
+  window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
+  return false;
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
